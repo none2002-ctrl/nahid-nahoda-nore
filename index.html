@@ -1,0 +1,955 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مصرف تجاري | المصرف التجاري - خدمات مصرفية متكاملة</title>
+<meta name="description" content="المصرف التجاري - خدمات مصرفية متكاملة، حسابات، تمويل، بطاقات، وتحويلات">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* ============ المتغيرات العامة ============ */
+:root{
+  --navy-950:#050f22;
+  --navy-900:#071a33;
+  --navy-800:#0a2540;
+  --navy-700:#0d3155;
+  --navy-600:#124478;
+  --blue-500:#1f6fc2;
+  --blue-400:#3f8ede;
+  --gold-600:#b8932b;
+  --gold-500:#d4af37;
+  --gold-400:#e6c65c;
+  --gold-100:#faf3dc;
+  --text-dark:#1b2a3d;
+  --text-muted:#5c6b7f;
+  --bg-light:#f4f7fb;
+  --white:#ffffff;
+  --shadow:0 10px 30px rgba(10,37,64,.12);
+  --radius:16px;
+}
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Cairo',sans-serif}
+html{scroll-behavior:smooth}
+body{background:var(--white);color:var(--text-dark);overflow-x:hidden}
+img{max-width:100%}
+a{text-decoration:none;color:inherit}
+ul{list-style:none}
+.container{max-width:1200px;margin:0 auto;padding:0 20px}
+section{padding:80px 0}
+.section-title{text-align:center;margin-bottom:50px}
+.section-title span{color:var(--gold-600);font-weight:800;font-size:15px;letter-spacing:1px}
+.section-title h2{font-size:36px;font-weight:900;color:var(--navy-800);margin-top:6px}
+.section-title p{color:var(--text-muted);max-width:600px;margin:12px auto 0}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 30px;border-radius:50px;font-weight:700;font-size:15px;cursor:pointer;border:none;transition:.3s}
+.btn-gold{background:linear-gradient(135deg,var(--gold-500),var(--gold-600));color:var(--navy-900);box-shadow:0 8px 20px rgba(212,175,55,.35)}
+.btn-gold:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(212,175,55,.5)}
+.btn-outline{border:2px solid var(--gold-500);color:var(--gold-400);background:transparent}
+.btn-outline:hover{background:var(--gold-500);color:var(--navy-900)}
+.btn-navy{background:var(--navy-800);color:#fff}
+.btn-navy:hover{background:var(--navy-600)}
+
+/* ============ الشريط العلوي ============ */
+.topbar{background:var(--navy-950);color:#cfd9e6;font-size:13px;padding:8px 0}
+.topbar-inner{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+.topbar-contact{display:flex;gap:22px;flex-wrap:wrap}
+.topbar-contact span{display:flex;align-items:center;gap:6px}
+.topbar-contact svg,.social a svg{width:15px;height:15px;fill:var(--gold-500)}
+.social{display:flex;gap:12px}
+.social a{width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,.08);display:flex;align-items:center;justify-content:center;transition:.3s}
+.social a:hover{background:var(--gold-500)}
+.social a:hover svg{fill:var(--navy-900)}
+
+/* ============ القائمة الرئيسية ============ */
+header{position:sticky;top:0;z-index:1000;background:rgba(10,37,64,.97);backdrop-filter:blur(10px);transition:.3s}
+header.scrolled{box-shadow:0 5px 25px rgba(0,0,0,.35)}
+.nav{display:flex;justify-content:space-between;align-items:center;padding:14px 0}
+.logo{display:flex;align-items:center;gap:12px}
+.logo-icon{width:50px;height:50px;background:linear-gradient(135deg,var(--gold-400),var(--gold-600));border-radius:12px;display:flex;align-items:center;justify-content:center;box-shadow:0 5px 15px rgba(212,175,55,.4)}
+.logo-icon svg{width:30px;height:30px;fill:var(--navy-900)}
+.logo-text h1{font-size:21px;font-weight:900;color:#fff;line-height:1.2}
+.logo-text h1 b{color:var(--gold-500)}
+.logo-text small{color:#9db2c9;font-size:11px;letter-spacing:2px}
+.nav-links{display:flex;gap:28px}
+.nav-links a{color:#dbe5f0;font-weight:600;font-size:15px;position:relative;padding:6px 0}
+.nav-links a::after{content:'';position:absolute;bottom:0;right:0;width:0;height:2px;background:var(--gold-500);transition:.3s}
+.nav-links a:hover,.nav-links a.active{color:var(--gold-400)}
+.nav-links a:hover::after,.nav-links a.active::after{width:100%}
+.nav-actions{display:flex;gap:12px;align-items:center}
+.btn-login{padding:9px 24px;font-size:14px}
+.burger{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none}
+.burger span{width:26px;height:3px;background:var(--gold-500);border-radius:3px;transition:.3s}
+
+/* ============ الواجهة الرئيسية Hero ============ */
+.hero{background:linear-gradient(135deg,var(--navy-950) 0%,var(--navy-800) 55%,var(--navy-600) 100%);color:#fff;padding:90px 0 110px;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;width:500px;height:500px;background:radial-gradient(circle,rgba(212,175,55,.15),transparent 70%);top:-150px;left:-150px;border-radius:50%}
+.hero::after{content:'';position:absolute;width:400px;height:400px;background:radial-gradient(circle,rgba(31,111,194,.25),transparent 70%);bottom:-120px;right:-100px;border-radius:50%}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:50px;align-items:center;position:relative;z-index:2}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(212,175,55,.12);border:1px solid rgba(212,175,55,.4);color:var(--gold-400);padding:7px 18px;border-radius:50px;font-size:13px;font-weight:700;margin-bottom:22px}
+.hero h2{font-size:46px;font-weight:900;line-height:1.35;margin-bottom:18px}
+.hero h2 em{font-style:normal;color:var(--gold-500);border-bottom:3px solid var(--gold-500)}
+.hero p{color:#b8c7d9;font-size:17px;line-height:1.9;margin-bottom:32px;max-width:520px}
+.hero-btns{display:flex;gap:15px;flex-wrap:wrap;margin-bottom:40px}
+.hero-trust{display:flex;gap:35px;flex-wrap:wrap}
+.hero-trust div{display:flex;align-items:center;gap:10px;color:#cfdcec;font-size:14px;font-weight:600}
+.hero-trust svg{width:20px;height:20px;fill:var(--gold-500)}
+
+/* بطاقة البنك ثلاثية الأبعاد */
+.card-visual{position:relative;display:flex;justify-content:center;align-items:center;min-height:380px}
+.bank-card{width:390px;max-width:90%;aspect-ratio:1.62;border-radius:22px;padding:26px;position:relative;box-shadow:0 30px 60px rgba(0,0,0,.45);transition:.5s;display:flex;flex-direction:column;justify-content:space-between}
+.bank-card.main{background:linear-gradient(135deg,#0d3155,#0a2540 60%,#123c6d);border:1px solid rgba(212,175,55,.35);transform:rotate(-6deg);z-index:2}
+.bank-card.behind{position:absolute;background:linear-gradient(135deg,var(--gold-500),var(--gold-600));transform:rotate(6deg) translate(40px,-35px);z-index:1;opacity:.9}
+.bank-card:hover{transform:rotate(0) scale(1.03)}
+.card-top{display:flex;justify-content:space-between;align-items:flex-start}
+.card-top .bank-name{font-weight:900;font-size:17px;color:#fff}
+.card-top .bank-name small{display:block;color:var(--gold-400);font-size:10px;letter-spacing:2px}
+.card-chip{width:46px;height:34px;background:linear-gradient(135deg,var(--gold-400),var(--gold-600));border-radius:7px}
+.card-number{letter-spacing:3px;font-size:19px;color:#eaf1f9;font-weight:600;direction:ltr;text-align:center}
+.card-bottom{display:flex;justify-content:space-between;align-items:flex-end;color:#c6d4e4;font-size:12px}
+.card-bottom b{display:block;color:#fff;font-size:14px}
+.card-brand{font-style:italic;font-weight:900;color:var(--gold-500);font-size:20px}
+.float-badge{position:absolute;background:#fff;color:var(--navy-800);border-radius:14px;padding:12px 18px;box-shadow:var(--shadow);display:flex;align-items:center;gap:10px;font-weight:800;font-size:14px;z-index:3;animation:floaty 3.5s ease-in-out infinite}
+.float-badge svg{width:26px;height:26px;fill:var(--gold-600)}
+.float-badge.one{top:8%;left:2%}
+.float-badge.two{bottom:5%;right:0;animation-delay:1.5s}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+
+/* ============ شريط الخدمات السريعة ============ */
+.quick{margin-top:-55px;position:relative;z-index:5;padding:0}
+.quick-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.quick-item{background:#fff;border-radius:var(--radius);padding:26px 20px;text-align:center;box-shadow:var(--shadow);transition:.3s;border-bottom:3px solid transparent}
+.quick-item:hover{transform:translateY(-8px);border-bottom-color:var(--gold-500)}
+.quick-item .q-icon{width:58px;height:58px;margin:0 auto 14px;border-radius:14px;background:linear-gradient(135deg,var(--navy-800),var(--navy-600));display:flex;align-items:center;justify-content:center}
+.quick-item .q-icon svg{width:28px;height:28px;fill:var(--gold-500)}
+.quick-item h4{font-size:16px;font-weight:800;color:var(--navy-800)}
+.quick-item p{font-size:13px;color:var(--text-muted);margin-top:4px}
+
+/* ============ عن المصرف + الإحصائيات ============ */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.about-text span.tag{color:var(--gold-600);font-weight:800;font-size:14px}
+.about-text h2{font-size:34px;font-weight:900;color:var(--navy-800);margin:8px 0 18px}
+.about-text p{color:var(--text-muted);line-height:2;margin-bottom:16px}
+.about-list li{display:flex;gap:12px;align-items:center;margin-bottom:12px;font-weight:700;color:var(--navy-700)}
+.about-list svg{width:22px;height:22px;fill:var(--gold-600);flex-shrink:0}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.stat-box{background:linear-gradient(135deg,var(--navy-800),var(--navy-600));color:#fff;border-radius:var(--radius);padding:34px 22px;text-align:center;position:relative;overflow:hidden}
+.stat-box::after{content:'';position:absolute;bottom:-30px;left:-30px;width:100px;height:100px;background:rgba(212,175,55,.15);border-radius:50%}
+.stat-box:nth-child(2){background:linear-gradient(135deg,var(--gold-500),var(--gold-600));color:var(--navy-900)}
+.stat-box:nth-child(2)::after{background:rgba(255,255,255,.2)}
+.stat-box h3{font-size:38px;font-weight:900}
+.stat-box p{font-weight:700;font-size:14px;opacity:.9}
+
+/* ============ الخدمات ============ */
+.services{background:var(--bg-light)}
+.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.service-card{background:#fff;border-radius:var(--radius);padding:36px 28px;box-shadow:0 4px 18px rgba(10,37,64,.06);transition:.35s;position:relative;overflow:hidden}
+.service-card::before{content:'';position:absolute;top:0;right:0;width:4px;height:0;background:var(--gold-500);transition:.35s}
+.service-card:hover{transform:translateY(-10px);box-shadow:var(--shadow)}
+.service-card:hover::before{height:100%}
+.service-icon{width:64px;height:64px;border-radius:16px;background:linear-gradient(135deg,var(--navy-800),var(--navy-600));display:flex;align-items:center;justify-content:center;margin-bottom:20px}
+.service-icon svg{width:30px;height:30px;fill:var(--gold-500)}
+.service-card h3{font-size:19px;font-weight:800;color:var(--navy-800);margin-bottom:10px}
+.service-card p{color:var(--text-muted);font-size:14.5px;line-height:1.9}
+.service-card a{display:inline-block;margin-top:16px;color:var(--gold-600);font-weight:800;font-size:14px}
+
+/* ============ البطاقات ============ */
+.cards-section{background:linear-gradient(135deg,var(--navy-950),var(--navy-800));color:#fff}
+.cards-section .section-title h2{color:#fff}
+.cards-section .section-title p{color:#a9bbcf}
+.cards-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:30px;max-width:950px;margin:0 auto}
+.card-item{background:rgba(255,255,255,.05);border:1px solid rgba(212,175,55,.25);border-radius:20px;padding:32px;transition:.3s}
+.card-item:hover{background:rgba(255,255,255,.09);transform:translateY(-6px)}
+.card-item .bank-card{width:100%;margin-bottom:24px;transform:none;box-shadow:0 15px 35px rgba(0,0,0,.4)}
+.card-item .bank-card.gold{background:linear-gradient(135deg,var(--gold-400),var(--gold-600))}
+.card-item .bank-card.gold .card-number,.card-item .bank-card.gold .card-bottom b{color:var(--navy-900)}
+.card-item .bank-card.gold .card-bottom,.card-item .bank-card.gold .card-top .bank-name{color:#3a2f0d}
+.card-item .bank-card.gold .card-top .bank-name small{color:var(--navy-800)}
+.card-item h3{font-size:22px;font-weight:900;color:var(--gold-400);margin-bottom:12px}
+.card-item ul li{display:flex;gap:10px;align-items:center;margin-bottom:9px;color:#c4d2e2;font-size:14.5px}
+.card-item ul svg{width:18px;height:18px;fill:var(--gold-500);flex-shrink:0}
+
+/* ============ حاسبة التمويل ============ */
+.calc-wrap{display:grid;grid-template-columns:1fr 1fr;gap:0;border-radius:24px;overflow:hidden;box-shadow:var(--shadow)}
+.calc-form{background:#fff;padding:45px 40px}
+.calc-form h3{font-size:24px;font-weight:900;color:var(--navy-800);margin-bottom:26px}
+.form-group{margin-bottom:22px}
+.form-group label{display:flex;justify-content:space-between;font-weight:700;font-size:14px;color:var(--navy-700);margin-bottom:8px}
+.form-group label output{color:var(--gold-600);font-weight:900}
+.form-group input[type=range]{width:100%;accent-color:var(--gold-600);height:6px;cursor:pointer}
+.form-group small{color:var(--text-muted);font-size:12px;display:flex;justify-content:space-between;margin-top:4px}
+.calc-result{background:linear-gradient(135deg,var(--navy-800),var(--navy-950));color:#fff;padding:45px 40px;display:flex;flex-direction:column;justify-content:center}
+.calc-result .monthly{text-align:center;margin-bottom:30px}
+.calc-result .monthly small{color:var(--gold-400);font-weight:700}
+.calc-result .monthly h4{font-size:44px;font-weight:900;color:var(--gold-500)}
+.calc-result .monthly h4 span{font-size:17px;color:#cfdcec}
+.calc-row{display:flex;justify-content:space-between;padding:13px 0;border-bottom:1px dashed rgba(255,255,255,.15);font-size:15px}
+.calc-row b{color:var(--gold-400)}
+.calc-note{font-size:12px;color:#8fa4bb;margin-top:20px;text-align:center}
+
+/* ============ أسعار الصرف ============ */
+.rates{background:var(--bg-light)}
+.rates-table{background:#fff;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);max-width:850px;margin:0 auto}
+.rates-table table{width:100%;border-collapse:collapse}
+.rates-table th{background:linear-gradient(135deg,var(--navy-800),var(--navy-600));color:#fff;padding:17px;font-size:15px}
+.rates-table th span{color:var(--gold-400)}
+.rates-table td{padding:15px 17px;text-align:center;border-bottom:1px solid #eef2f7;font-weight:600;color:var(--navy-700)}
+.rates-table tr:last-child td{border-bottom:none}
+.rates-table tr:hover td{background:var(--gold-100)}
+.flag{font-size:22px;margin-left:8px}
+.rates-note{text-align:center;color:var(--text-muted);font-size:13px;margin-top:16px}
+
+/* ============ التطبيق الرقمي ============ */
+.app-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.phone-mock{width:270px;height:540px;background:var(--navy-900);border-radius:40px;margin:0 auto;padding:14px;box-shadow:var(--shadow);border:4px solid var(--navy-700)}
+.phone-screen{background:linear-gradient(180deg,var(--navy-800),var(--navy-950));height:100%;border-radius:28px;padding:24px 18px;color:#fff;overflow:hidden}
+.phone-screen .ps-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}
+.phone-screen .ps-head b{color:var(--gold-400);font-size:14px}
+.ps-balance{background:linear-gradient(135deg,var(--gold-500),var(--gold-600));border-radius:16px;padding:18px;color:var(--navy-900);margin-bottom:20px}
+.ps-balance small{font-size:11px;font-weight:700}
+.ps-balance h4{font-size:23px;font-weight:900}
+.ps-actions{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:20px}
+.ps-actions div{background:rgba(255,255,255,.07);border-radius:12px;padding:12px 4px;text-align:center;font-size:11px;font-weight:700}
+.ps-actions svg{width:20px;height:20px;fill:var(--gold-500);display:block;margin:0 auto 5px}
+.ps-tx div{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.08);font-size:12px}
+.ps-tx b.gold{color:var(--gold-400)}
+.app-text h2{font-size:34px;font-weight:900;color:var(--navy-800);margin-bottom:16px}
+.app-text p{color:var(--text-muted);line-height:2;margin-bottom:24px}
+.app-features{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:30px}
+.app-features li{display:flex;gap:10px;align-items:center;font-weight:700;font-size:14px;color:var(--navy-700)}
+.app-features svg{width:20px;height:20px;fill:var(--gold-600)}
+
+/* ============ آراء العملاء ============ */
+.testimonials{background:linear-gradient(135deg,var(--navy-950),var(--navy-800));color:#fff}
+.testimonials .section-title h2{color:#fff}
+.testi-slider{max-width:750px;margin:0 auto;position:relative}
+.testi-slide{display:none;text-align:center;animation:fadeIn .6s}
+.testi-slide.active{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:none}}
+.quote-icon{width:50px;height:50px;margin:0 auto 20px;background:var(--gold-500);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:26px;color:var(--navy-900);font-weight:900}
+.testi-slide p{font-size:18px;line-height:2;color:#d6e1ee;margin-bottom:24px}
+.testi-slide .stars{color:var(--gold-500);font-size:18px;letter-spacing:3px;margin-bottom:14px}
+.testi-author b{color:var(--gold-400);font-size:16px}
+.testi-author small{display:block;color:#93a8bf;font-size:13px}
+.testi-nav{display:flex;justify-content:center;gap:10px;margin-top:32px}
+.testi-nav button{width:11px;height:11px;border-radius:50%;border:none;background:rgba(255,255,255,.25);cursor:pointer;transition:.3s}
+.testi-nav button.active{background:var(--gold-500);width:28px;border-radius:6px}
+
+/* ============ الأسئلة الشائعة ============ */
+.faq-list{max-width:800px;margin:0 auto}
+.faq-item{background:#fff;border:1px solid #e6ecf4;border-radius:14px;margin-bottom:14px;overflow:hidden;transition:.3s}
+.faq-item.open{border-color:var(--gold-500);box-shadow:var(--shadow)}
+.faq-q{width:100%;background:none;border:none;padding:20px 24px;display:flex;justify-content:space-between;align-items:center;cursor:pointer;font-size:16px;font-weight:800;color:var(--navy-800);font-family:'Cairo';text-align:right}
+.faq-q .icon{width:30px;height:30px;border-radius:50%;background:var(--gold-100);color:var(--gold-600);display:flex;align-items:center;justify-content:center;font-size:20px;transition:.3s;flex-shrink:0}
+.faq-item.open .faq-q .icon{transform:rotate(45deg);background:var(--gold-500);color:var(--navy-900)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .4s ease}
+.faq-a p{padding:0 24px 22px;color:var(--text-muted);line-height:1.9;font-size:14.5px}
+
+/* ============ دعوة لفتح حساب ============ */
+.cta{background:linear-gradient(135deg,var(--gold-500),var(--gold-600));padding:60px 0}
+.cta-inner{display:flex;justify-content:space-between;align-items:center;gap:30px;flex-wrap:wrap}
+.cta h2{font-size:32px;font-weight:900;color:var(--navy-900)}
+.cta p{color:#4a3d12;font-weight:700}
+
+/* ============ التواصل ============ */
+.contact-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:40px}
+.contact-info{background:linear-gradient(135deg,var(--navy-800),var(--navy-950));border-radius:var(--radius);padding:40px;color:#fff}
+.contact-info h3{font-size:22px;font-weight:900;margin-bottom:8px;color:var(--gold-400)}
+.contact-info>p{color:#a9bbcf;font-size:14px;margin-bottom:28px}
+.c-item{display:flex;gap:16px;align-items:flex-start;margin-bottom:24px}
+.c-item .ci{width:46px;height:46px;border-radius:12px;background:rgba(212,175,55,.15);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.c-item .ci svg{width:22px;height:22px;fill:var(--gold-500)}
+.c-item b{display:block;font-size:15px}
+.c-item span{color:#a9bbcf;font-size:13.5px}
+.contact-form{background:#fff;border-radius:var(--radius);padding:40px;box-shadow:var(--shadow)}
+.contact-form h3{font-size:22px;font-weight:900;color:var(--navy-800);margin-bottom:24px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.contact-form input,.contact-form select,.contact-form textarea{width:100%;padding:14px 16px;border:1.5px solid #e2e9f2;border-radius:12px;font-family:'Cairo';font-size:14px;margin-bottom:16px;outline:none;transition:.3s;background:var(--bg-light)}
+.contact-form input:focus,.contact-form textarea:focus,.contact-form select:focus{border-color:var(--gold-500);background:#fff}
+.contact-form textarea{min-height:120px;resize:vertical}
+
+/* ============ الفوتر ============ */
+footer{background:var(--navy-950);color:#9db2c9;padding:70px 0 0;font-size:14px}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.2fr;gap:40px;padding-bottom:50px}
+.footer-grid h4{color:#fff;font-size:17px;font-weight:800;margin-bottom:18px;position:relative;padding-bottom:10px}
+.footer-grid h4::after{content:'';position:absolute;bottom:0;right:0;width:35px;height:3px;background:var(--gold-500);border-radius:2px}
+.footer-about p{line-height:1.9;margin:16px 0}
+.footer-grid ul li{margin-bottom:10px}
+.footer-grid ul a{transition:.3s;display:inline-flex;align-items:center;gap:8px}
+.footer-grid ul a:hover{color:var(--gold-400);padding-right:6px}
+.footer-grid ul a::before{content:'‹';color:var(--gold-500);font-weight:900}
+.footer-contact li{display:flex;gap:10px;margin-bottom:14px;align-items:center}
+.footer-contact svg{width:17px;height:17px;fill:var(--gold-500);flex-shrink:0}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.08);padding:20px 0;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;font-size:13px}
+.footer-bottom b{color:var(--gold-500)}
+
+/* ============ نافذة تسجيل الدخول ============ */
+.modal-overlay{position:fixed;inset:0;background:rgba(5,15,34,.75);backdrop-filter:blur(6px);z-index:2000;display:none;align-items:center;justify-content:center;padding:20px}
+.modal-overlay.show{display:flex}
+.modal{background:#fff;border-radius:22px;width:100%;max-width:430px;padding:40px;position:relative;animation:popIn .35s}
+@keyframes popIn{from{opacity:0;transform:scale(.9) translateY(20px)}to{opacity:1;transform:none}}
+.modal-close{position:absolute;top:16px;left:16px;width:36px;height:36px;border-radius:50%;border:none;background:var(--bg-light);font-size:18px;cursor:pointer;color:var(--text-muted);transition:.3s}
+.modal-close:hover{background:var(--gold-500);color:var(--navy-900)}
+.modal .logo-icon{margin:0 auto 16px}
+.modal h3{text-align:center;font-size:24px;font-weight:900;color:var(--navy-800)}
+.modal>p{text-align:center;color:var(--text-muted);font-size:14px;margin-bottom:26px}
+.modal input{width:100%;padding:14px 16px;border:1.5px solid #e2e9f2;border-radius:12px;margin-bottom:14px;font-family:'Cairo';outline:none;background:var(--bg-light)}
+.modal input:focus{border-color:var(--gold-500);background:#fff}
+.modal .btn{width:100%;justify-content:center}
+.modal-links{display:flex;justify-content:space-between;margin-top:16px;font-size:13px}
+.modal-links a{color:var(--gold-600);font-weight:700}
+.secure-note{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:22px;font-size:12px;color:var(--text-muted)}
+.secure-note svg{width:15px;height:15px;fill:var(--gold-600)}
+
+/* زر الصعود + ظهور العناصر */
+#toTop{position:fixed;bottom:25px;left:25px;width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,var(--gold-500),var(--gold-600));color:var(--navy-900);border:none;font-size:20px;cursor:pointer;z-index:1500;display:none;box-shadow:0 8px 20px rgba(212,175,55,.4)}
+.reveal{opacity:0;transform:translateY(35px);transition:.7s ease}
+.reveal.visible{opacity:1;transform:none}
+
+/* ============ التجاوب ============ */
+@media(max-width:992px){
+  .hero-grid,.about-grid,.app-grid,.calc-wrap,.contact-grid{grid-template-columns:1fr}
+  .services-grid{grid-template-columns:repeat(2,1fr)}
+  .quick-grid{grid-template-columns:repeat(2,1fr)}
+  .cards-grid{grid-template-columns:1fr;max-width:480px}
+  .footer-grid{grid-template-columns:repeat(2,1fr)}
+  .hero h2{font-size:36px}
+  .card-visual{min-height:330px;margin-top:30px}
+}
+@media(max-width:768px){
+  .nav-links{position:fixed;top:0;right:-280px;width:270px;height:100vh;background:var(--navy-950);flex-direction:column;padding:90px 30px;gap:20px;transition:.4s;z-index:1100;box-shadow:-5px 0 30px rgba(0,0,0,.4)}
+  .nav-links.open{right:0}
+  .burger{display:flex;z-index:1200}
+  .nav-actions .btn-gold{display:none}
+  section{padding:60px 0}
+  .section-title h2{font-size:28px}
+  .hero h2{font-size:30px}
+  .services-grid,.quick-grid,.form-row,.app-features{grid-template-columns:1fr}
+  .cta-inner{justify-content:center;text-align:center}
+  .topbar-contact span:nth-child(2){display:none}
+}
+</style>
+</head>
+<body>
+
+<!-- ===== الشريط العلوي ===== -->
+<div class="topbar">
+  <div class="container topbar-inner">
+    <div class="topbar-contact">
+      <span><svg viewBox="0 0 24 24"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg> 1577 (مجاني)</span>
+      <span><svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg> info@tijaribank.com</span>
+      <span><svg viewBox="0 0 24 24"><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10S17.5 2 12 2zm4.2 14.2L11 13V7h1.5v5.2l4.5 2.7-.8 1.3z"/></svg> الأحد - الخميس: 8:30ص - 3:30م</span>
+    </div>
+    <div class="social">
+      <a href="#" aria-label="فيسبوك"><svg viewBox="0 0 24 24"><path d="M13 22v-8h2.5l.5-3H13V9c0-.9.3-1.5 1.6-1.5H16V4.9c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4V11H7.3v3H9.8v8H13z"/></svg></a>
+      <a href="#" aria-label="تويتر"><svg viewBox="0 0 24 24"><path d="M18.9 6.1c.7-.4 1.2-1.1 1.4-1.9-.7.4-1.4.7-2.2.8-.6-.7-1.5-1.1-2.5-1.1-1.9 0-3.4 1.5-3.4 3.4 0 .3 0 .5.1.8-2.8-.1-5.3-1.5-7-3.5-.3.5-.5 1.1-.5 1.7 0 1.2.6 2.2 1.5 2.8-.6 0-1.1-.2-1.5-.4v.1c0 1.7 1.2 3 2.7 3.3-.3.1-.6.1-.9.1-.2 0-.4 0-.6-.1.4 1.3 1.6 2.3 3.1 2.3-1.1.9-2.5 1.4-4.1 1.4H4c1.5 1 3.2 1.5 5.1 1.5 6.2 0 9.5-5.1 9.5-9.5v-.4c.6-.5 1.2-1.1 1.6-1.8z"/></svg></a>
+      <a href="#" aria-label="انستغرام"><svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.9.1 1.2.1 1.8.2 2.2.4.6.2 1 .5 1.4.9.4.4.7.8.9 1.4.2.4.4 1 .4 2.2.1 1.3.1 1.6.1 4.9s0 3.6-.1 4.9c-.1 1.2-.2 1.8-.4 2.2-.2.6-.5 1-.9 1.4-.4.4-.8.7-1.4.9-.4.2-1 .4-2.2.4-1.3.1-1.6.1-4.9.1s-3.6 0-4.9-.1c-1.2-.1-1.8-.2-2.2-.4-.6-.2-1-.5-1.4-.9-.4-.4-.7-.8-.9-1.4-.2-.4-.4-1-.4-2.2-.1-1.3-.1-1.6-.1-4.9s0-3.6.1-4.9c.1-1.2.2-1.8.4-2.2.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.4-.2 1-.4 2.2-.4 1.3-.1 1.6-.1 4.9-.1M12 4.4c-3.2 0-3.6 0-4.8.1-1.1.1-1.5.2-1.8.3-.4.2-.7.3-1 .6-.3.3-.5.6-.6 1-.1.3-.3.8-.3 1.8-.1 1.2-.1 1.6-.1 4.8s0 3.6.1 4.8c.1 1.1.2 1.5.3 1.8.2.4.3.7.6 1 .3.3.6.5 1 .6.3.1.8.3 1.8.3 1.2.1 1.6.1 4.8.1s3.6 0 4.8-.1c1.1-.1 1.5-.2 1.8-.3.4-.2.7-.3 1-.6.3-.3.5-.6.6-1 .1-.3.3-.8.3-1.8.1-1.2.1-1.6.1-4.8s0-3.6-.1-4.8c-.1-1.1-.2-1.5-.3-1.8-.2-.4-.3-.7-.6-1-.3-.3-.6-.5-1-.6-.3-.1-.8-.3-1.8-.3-1.2-.1-1.6-.1-4.8-.1zm0 3.7a3.9 3.9 0 1 1 0 7.8 3.9 3.9 0 0 1 0-7.8zm0 6.4a2.5 2.5 0 1 0 0-5.1 2.5 2.5 0 0 0 0 5.1zm4.9-6.6a.9.9 0 1 1-1.8 0 .9.9 0 0 1 1.8 0z"/></svg></a>
+    </div>
+  </div>
+</div>
+
+<!-- ===== القائمة الرئيسية ===== -->
+<header id="header">
+  <div class="container nav">
+    <a href="#home" class="logo">
+      <div class="logo-icon">
+        <svg viewBox="0 0 24 24"><path d="M12 1L3 6v2h18V6l-9-5zM4 10v8h3v-8H4zm6.5 0v8h3v-8h-3zM17 10v8h3v-8h-3zM2 20v3h20v-3H2z"/></svg>
+      </div>
+      <div class="logo-text">
+        <h1>مصرف <b>تجاري</b></h1>
+        <small>AL TIJARI BANK</small>
+      </div>
+    </a>
+    <nav class="nav-links" id="navLinks">
+      <a href="#home" class="active">الرئيسية</a>
+      <a href="#about">عن المصرف</a>
+      <a href="#services">خدماتنا</a>
+      <a href="#cards">البطاقات</a>
+      <a href="#calculator">التمويل</a>
+      <a href="#rates">أسعار الصرف</a>
+      <a href="#contact">تواصل معنا</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="btn btn-gold btn-login" onclick="openModal()">🔐 تسجيل الدخول</button>
+      <button class="burger" id="burger" onclick="toggleMenu()"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<!-- ===== الواجهة الرئيسية ===== -->
+<section class="hero" id="home">
+  <div class="container hero-grid">
+    <div>
+      <div class="hero-badge">⭐ المصرف الأكثر موثوقية منذ 1970</div>
+      <h2>شريكك الموثوق نحو <em>مستقبل مالي</em> مزدهر وآمن</h2>
+      <p>في المصرف التجاري نقدم لك منظومة متكاملة من الخدمات المصرفية الحديثة — حسابات جارية، تمويل ميسّر، بطاقات ائتمانية، وتحويلات محلية ودولية، بأعلى معايير الأمان والجودة.</p>
+      <div class="hero-btns">
+        <a href="#contact" class="btn btn-gold">افتح حسابك الآن ←</a>
+        <a href="#services" class="btn btn-outline">اكتشف خدماتنا</a>
+      </div>
+      <div class="hero-trust">
+        <div><svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.5 3.8 10.7 9 12 5.2-1.3 9-6.5 9-12V5l-9-4zm-2 16-4-4 1.4-1.4L10 14.2l6.6-6.6L18 9l-8 8z"/></svg> مرخّص من مصرف ليبيا المركزي</div>
+        <div><svg viewBox="0 0 24 24"><path d="M12 12c2.2 0 4-1.8 4-4s-1.8-4-4-4-4 1.8-4 4 1.8 4 4 4zm0 2c-2.7 0-8 1.3-8 4v2h16v-2c0-2.7-5.3-4-8-4z"/></svg> أكثر من 500 ألف عميل</div>
+        <div><svg viewBox="0 0 24 24"><path d="M12 17.3l6.2 3.7-1.6-7L22 9.2l-7.2-.6L12 2 9.2 8.6 2 9.2 7.4 14l-1.6 7z"/></svg> تصنيف ائتماني ممتاز</div>
+      </div>
+    </div>
+    <div class="card-visual">
+      <div class="bank-card behind"></div>
+      <div class="bank-card main">
+        <div class="card-top">
+          <div class="bank-name">مصرف تجاري<small>AL TIJARI BANK</small></div>
+          <div class="card-chip"></div>
+        </div>
+        <div class="card-number">•••• •••• •••• 4070</div>
+        <div class="card-bottom">
+          <div>حامل البطاقة<b>اسم العميل</b></div>
+          <div>تاريخ الانتهاء<b>12/29</b></div>
+          <div class="card-brand">Gold</div>
+        </div>
+      </div>
+      <div class="float-badge one"><svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.5 3.8 10.7 9 12 5.2-1.3 9-6.5 9-12V5l-9-4z"/></svg> حماية وأمان</div>
+      <div class="float-badge two"><svg viewBox="0 0 24 24"><path d="M16 6l2.3 2.3-5.6 5.6-4-4L1 17.6 2.4 19l7.7-7.7 4 4 7-7L23.4 10.6V4z"/></svg> نمو استثماري</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== الخدمات السريعة ===== -->
+<div class="quick">
+  <div class="container quick-grid">
+    <div class="quick-item reveal">
+      <div class="q-icon"><svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V5h14v14zM7 10h2v7H7zm4-3h2v10h-2zm4 6h2v4h-2z"/></svg></div>
+      <h4>فتح حساب</h4><p>خلال دقائق معدودة</p>
+    </div>
+    <div class="quick-item reveal">
+      <div class="q-icon"><svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 14H4v-6h16v6zm0-10H4V6h16v2z"/></svg></div>
+      <h4>البطاقات المصرفية</h4><p>خصم وائتمان ومسبقة الدفع</p>
+    </div>
+    <div class="quick-item reveal">
+      <div class="q-icon"><svg viewBox="0 0 24 24"><path d="M11.8 10.9c-2.3-.5-3-1.1-3-2.1 0-.9.8-1.6 2.4-1.6 1.5 0 2.1.7 2.1 1.8h2.5c0-1.8-1.2-3.1-3.3-3.4V3.5h-2.3v2.1c-2.2.4-3.6 1.8-3.6 3.7 0 2.3 1.9 3.4 4.6 4 2.4.5 3 1.3 3 2.3 0 1.1-.9 1.8-2.5 1.8-1.7 0-2.5-.8-2.6-1.9H6.3c.1 2 1.6 3.2 3.6 3.5v2.1h2.3v-2.1c2.3-.4 3.7-1.9 3.7-3.9 0-2.8-2.4-3.7-4.1-4.1z"/></svg></div>
+      <h4>التمويل والقروض</h4><p>بأفضل نسب المرابحة</p>
+    </div>
+    <div class="quick-item reveal">
+      <div class="q-icon"><svg viewBox="0 0 24 24"><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10S17.5 2 12 2zm-1 17.9c-3.9-.5-7-3.9-7-7.9 0-.6.1-1.2.2-1.8L9 15v1c0 1.1.9 2 2 2v1.9zm6.9-2.5c-.3-.8-1-1.4-1.9-1.4h-1v-3c0-.6-.4-1-1-1H8v-2h2c.6 0 1-.4 1-1V7h2c1.1 0 2-.9 2-2v-.4c2.9 1.2 5 4.1 5 7.4 0 2.1-.8 4-2.1 5.4z"/></svg></div>
+      <h4>تحويلات دولية</h4><p>سريعة وآمنة حول العالم</p>
+    </div>
+  </div>
+</div>
+
+<!-- ===== عن المصرف ===== -->
+<section id="about">
+  <div class="container about-grid">
+    <div class="about-text reveal">
+      <span class="tag">— من نحن</span>
+      <h2>أكثر من 50 عاماً من الريادة المصرفية</h2>
+      <p>تأسس المصرف التجاري ليكون ركيزة أساسية في الاقتصاد الوطني، مقدّماً حلولاً مصرفية شاملة للأفراد والشركات. نجمع بين عراقة الخبرة وحداثة التقنية لنقدم تجربة مصرفية استثنائية.</p>
+      <ul class="about-list">
+        <li><svg viewBox="0 0 24 24"><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10S17.5 2 12 2zm-2 15-5-5 1.4-1.4L10 14.2l7.6-7.6L19 8l-9 9z"/></svg> شبكة واسعة تضم أكثر من 120 فرعاً</li>
+        <li><svg viewBox="0 0 24 24"><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10S17.5 2 12 2zm-2 15-5-5 1.4-1.4L10 14.2l7.6-7.6L19 8l-9 9z"/></svg> بنية رقمية متطورة على مدار الساعة</li>
+        <li><svg viewBox="0 0 24 24"><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10S17.5 2 12 2zm-2 15-5-5 1.4-1.4L10 14.2l7.6-7.6L19 8l-9 9z"/></svg> التزام كامل بمعايير الأمان العالمية</li>
+        <li><svg viewBox="0 0 24 24"><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10S17.5 2 12 2zm-2 15-5-5 1.4-1.4L10 14.2l7.6-7.6L19 8l-9 9z"/></svg> فريق خدمة عملاء محترف 24/7</li>
+      </ul>
+    </div>
+    <div class="stats reveal">
+      <div class="stat-box"><h3 class="counter" data-target="50">0</h3><p>عاماً من الخبرة</p></div>
+      <div class="stat-box"><h3><span class="counter" data-target="120">0</span>+</h3><p>فرعاً وصرافاً آلياً</p></div>
+      <div class="stat-box"><h3><span class="counter" data-target="500">0</span> ألف</h3><p>عميل يثق بنا</p></div>
+      <div class="stat-box"><h3><span class="counter" data-target="98">0</span>%</h3><p>نسبة رضا العملاء</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== الخدمات ===== -->
+<section class="services" id="services">
+  <div class="container">
+    <div class="section-title reveal">
+      <span>— خدماتنا المصرفية</span>
+      <h2>حلول مالية متكاملة تلبي احتياجاتك</h2>
+      <p>نقدم باقة شاملة من المنتجات والخدمات المصرفية المصممة بعناية لخدمة الأفراد والشركات</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card reveal">
+        <div class="service-icon"><svg viewBox="0 0 24 24"><path d="M12 1L3 6v2h18V6l-9-5zM4 10v8h3v-8H4zm6.5 0v8h3v-8h-3zM17 10v8h3v-8h-3zM2 20v3h20v-3H2z"/></svg></div>
+        <h3>الحسابات المصرفية</h3>
+        <p>حسابات جارية وحسابات توفير بعوائد تنافسية، مع إمكانية فتح الحساب إلكترونياً وإدارته بكل سهولة عبر التطبيق.</p>
+        <a href="#contact">اعرف المزيد ←</a>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon"><svg viewBox="0 0 24 24"><path d="M11.8 10.9c-2.3-.5-3-1.1-3-2.1 0-.9.8-1.6 2.4-1.6 1.5 0 2.1.7 2.1 1.8h2.5c0-1.8-1.2-3.1-3.3-3.4V3.5h-2.3v2.1c-2.2.4-3.6 1.8-3.6 3.7 0 2.3 1.9 3.4 4.6 4 2.4.5 3 1.3 3 2.3 0 1.1-.9 1.8-2.5 1.8-1.7 0-2.5-.8-2.6-1.9H6.3c.1 2 1.6 3.2 3.6 3.5v2.1h2.3v-2.1c2.3-.4 3.7-1.9 3.7-3.9 0-2.8-2.4-3.7-4.1-4.1z"/></svg></div>
+        <h3>التمويل الإسلامي</h3>
+        <p>مرابحات ومنتجات تمويل متوافقة مع أحكام الشريعة الإسلامية لشراء العقارات والسيارات وتمويل المشاريع الصغيرة.</p>
+        <a href="#calculator">احسب قسطك ←</a>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon"><svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 14H4v-6h16v6zm0-10H4V6h16v2z"/></svg></div>
+        <h3>البطاقات المصرفية</h3>
+        <p>بطاقات خصم مباشر، بطاقات ائتمانية، وبطاقات مسبقة الدفع مقبولة محلياً وعالمياً مع برامج مكافآت حصرية.</p>
+        <a href="#cards">اكتشف البطاقات ←</a>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon"><svg viewBox="0 0 24 24"><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10S17.5 2 12 2zm-1 17.9c-3.9-.5-7-3.9-7-7.9 0-.6.1-1.2.2-1.8L9 15v1c0 1.1.9 2 2 2v1.9zm6.9-2.5c-.3-.8-1-1.4-1.9-1.4h-1v-3c0-.6-.4-1-1-1H8v-2h2c.6 0 1-.4 1-1V7h2c1.1 0 2-.9 2-2v-.4c2.9 1.2 5 4.1 5 7.4 0 2.1-.8 4-2.1 5.4z"/></svg></div>
+        <h3>التحويلات المحلية والدولية</h3>
+        <p>حوّل أموالك داخل ليبيا وخارجها بسرعة وأمان عبر شبكة سويفت العالمية وشركائنا في المراسلة المصرفية.</p>
+        <a href="#contact">اعرف المزيد ←</a>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon"><svg viewBox="0 0 24 24"><path d="M17 1H7c-1.1 0-2 .9-2 2v18c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2V3c0-1.1-.9-2-2-2zm0 18H7V5h10v14zm-4.2-3.2c.4 0 .8.3.8.8s-.4.8-.8.8-.8-.3-.8-.8.4-.8.8-.8z"/></svg></div>
+        <h3>المصرف الرقمي</h3>
+        <p>أدر حساباتك، سدد فواتيرك، واشترِ من الإنترنت عبر تطبيقنا الآمن والسهل المتاح على مدار الساعة طوال أيام الأسبوع.</p>
+        <a href="#app">حمّل التطبيق ←</a>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon"><svg viewBox="0 0 24 24"><path d="M20 6h-4V4c0-1.1-.9-2-2-2h-4c-1.1 0-2 .9-2 2v2H4c-1.1 0-2 .9-2 2v11c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm-8 11c-1.7 0-3-1.3-3-3s1.3-3 3-3 3 1.3 3 3-1.3 3-3 3zm4-8h-8V4h8v2z"/></svg></div>
+        <h3>مصرفية الشركات</h3>
+        <p>حلول تمويل تجاري، اعتمادات مستندية، خطابات ضمان، وإدارة رواتب مصممة خصيصاً لنمو أعمالك وشركتك.</p>
+        <a href="#contact">تواصل معنا ←</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== البطاقات ===== -->
+<section class="cards-section" id="cards">
+  <div class="container">
+    <div class="section-title reveal">
+      <span style="color:var(--gold-400)">— بطاقاتنا</span>
+      <h2>اختر البطاقة التي تناسب أسلوب حياتك</h2>
+      <p>بطاقات بمزايا حصرية ومقبولة في ملايين نقاط البيع حول العالم</p>
+    </div>
+    <div class="cards-grid">
+      <div class="card-item reveal">
+        <div class="bank-card gold">
+          <div class="card-top">
+            <div class="bank-name">مصرف تجاري<small>AL TIJARI BANK</small></div>
+            <div class="card-chip"></div>
+          </div>
+          <div class="card-number">•••• •••• •••• 8818</div>
+          <div class="card-bottom">
+            <div>حامل البطاقة<b>اسم العميل</b></div>
+            <div class="card-brand">Gold</div>
+          </div>
+        </div>
+        <h3>البطاقة الذهبية</h3>
+        <ul>
+          <li><svg viewBox="0 0 24 24"><path d="M9 16.2L4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4L9 16.2z"/></svg> سقف سحب وشراء مرتفع</li>
+          <li><svg viewBox="0 0 24 24"><path d="M9 16.2L4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4L9 16.2z"/></svg> دخول مجاني لصالات المطارات</li>
+          <li><svg viewBox="0 0 24 24"><path d="M9 16.2L4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4L9 16.2z"/></svg> برنامج نقاط ومكافآت مضاعف</li>
+          <li><svg viewBox="0 0 24 24"><path d="M9 16.2L4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4L9 16.2z"/></svg> تأمين سفر مجاني</li>
+        </ul>
+      </div>
+      <div class="card-item reveal">
+        <div class="bank-card main">
+          <div class="card-top">
+            <div class="bank-name">مصرف تجاري<small>AL TIJARI BANK</small></div>
+            <div class="card-chip"></div>
+          </div>
+          <div class="card-number">•••• •••• •••• 4070</div>
+          <div class="card-bottom">
+            <div>حامل البطاقة<b>اسم العميل</b></div>
+            <div class="card-brand">Classic</div>
+          </div>
+        </div>
+        <h3>البطاقة الكلاسيكية</h3>
+        <ul>
+          <li><svg viewBox="0 0 24 24"><path d="M9 16.2L4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4L9 16.2z"/></svg> مقبولة محلياً ودولياً</li>
+          <li><svg viewBox="0 0 24 24"><path d="M9 16.2L4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4L9 16.2z"/></svg> الشراء الآمن عبر الإنترنت</li>
+          <li><svg viewBox="0 0 24 24"><path d="M9 16.2L4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4L9 16.2z"/></svg> إشعارات فورية لكل عملية</li>
+          <li><svg viewBox="0 0 24 24"><path d="M9 16.2L4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4L9 16.2z"/></svg> بدون رسوم إصدار للسنة الأولى</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== حاسبة التمويل ===== -->
+<section id="calculator">
+  <div class="container">
+    <div class="section-title reveal">
+      <span>— حاسبة التمويل</span>
+      <h2>احسب قسطك الشهري بسهولة</h2>
+      <p>حدد مبلغ التمويل والمدة، واعرف قيمة القسط الشهري فوراً</p>
+    </div>
+    <div class="calc-wrap reveal">
+      <div class="calc-form">
+        <h3>🧮 بيانات التمويل</h3>
+        <div class="form-group">
+          <label>مبلغ التمويل <output id="amountOut">50,000 د.ل</output></label>
+          <input type="range" id="amount" min="5000" max="500000" step="5000" value="50000">
+          <small><span>5,000 د.ل</span><span>500,000 د.ل</span></small>
+        </div>
+        <div class="form-group">
+          <label>مدة التمويل <output id="yearsOut">5 سنوات</output></label>
+          <input type="range" id="years" min="1" max="10" step="1" value="5">
+          <small><span>سنة واحدة</span><span>10 سنوات</span></small>
+        </div>
+        <div class="form-group">
+          <label>نسبة المرابحة السنوية <output id="rateOut">5%</output></label>
+          <input type="range" id="rate" min="1" max="15" step="0.5" value="5">
+          <small><span>1%</span><span>15%</span></small>
+        </div>
+      </div>
+      <div class="calc-result">
+        <div class="monthly">
+          <small>القسط الشهري التقريبي</small>
+          <h4 id="monthlyPayment">943 <span>د.ل</span></h4>
+        </div>
+        <div class="calc-row"><span>إجمالي مبلغ السداد</span><b id="totalPayment">56,614 د.ل</b></div>
+        <div class="calc-row"><span>إجمالي المرابحة</span><b id="totalProfit">6,614 د.ل</b></div>
+        <div class="calc-row"><span>عدد الأقساط</span><b id="totalMonths">60 شهراً</b></div>
+        <p class="calc-note">* هذه الحاسبة لأغراض توضيحية فقط، وتُطبق الشروط والأحكام</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== أسعار الصرف ===== -->
+<section class="rates" id="rates">
+  <div class="container">
+    <div class="section-title reveal">
+      <span>— أسعار العملات</span>
+      <h2>أسعار صرف العملات اليوم</h2>
+    </div>
+    <div class="rates-table reveal">
+      <table>
+        <thead>
+          <tr><th>العملة</th><th>سعر <span>الشراء</span></th><th>سعر <span>البيع</span></th></tr>
+        </thead>
+        <tbody>
+          <tr><td><span class="flag">🇺🇸</span> دولار أمريكي (USD)</td><td>4.85 د.ل</td><td>4.89 د.ل</td></tr>
+          <tr><td><span class="flag">🇪🇺</span> يورو (EUR)</td><td>5.27 د.ل</td><td>5.32 د.ل</td></tr>
+          <tr><td><span class="flag">🇬🇧</span> جنيه إسترليني (GBP)</td><td>6.15 د.ل</td><td>6.21 د.ل</td></tr>
+          <tr><td><span class="flag">🇸🇦</span> ريال سعودي (SAR)</td><td>1.29 د.ل</td><td>1.30 د.ل</td></tr>
+          <tr><td><span class="flag">🇦🇪</span> درهم إماراتي (AED)</td><td>1.32 د.ل</td><td>1.33 د.ل</td></tr>
+          <tr><td><span class="flag">🇹🇳</span> دينار تونسي (TND)</td><td>1.55 د.ل</td><td>1.57 د.ل</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="rates-note">آخر تحديث: اليوم الساعة 09:00 صباحاً — الأسعار استرشادية وقابلة للتغيير</p>
+  </div>
+</section>
+
+<!-- ===== التطبيق الرقمي ===== -->
+<section id="app">
+  <div class="container app-grid">
+    <div class="phone-mock reveal">
+      <div class="phone-screen">
+        <div class="ps-head"><b>مصرف تجاري</b><span>👋 مرحباً، أحمد</span></div>
+        <div class="ps-balance"><small>رصيدك الحالي</small><h4>24,580.75 د.ل</h4></div>
+        <div class="ps-actions">
+          <div><svg viewBox="0 0 24 24"><path d="M2 20h20v-4H2v4zm2-3h2v2H4v-2zM2 4v4h20V4H2zm4 3H4V5h2v2zm-4 7h20v-4H2v4zm2-3h2v2H4v-2z"/></svg>تحويل</div>
+          <div><svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 14H4v-6h16v6zm0-10H4V6h16v2z"/></svg>بطاقاتي</div>
+          <div><svg viewBox="0 0 24 24"><path d="M14 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/></svg>الفواتير</div>
+        </div>
+        <div class="ps-tx">
+          <div><span>راتب شهري ✦</span><b class="gold">+3,500 د.ل</b></div>
+          <div><span>فاتورة كهرباء</span><b>-85 د.ل</b></div>
+          <div><span>مشتريات سوبر ماركت</span><b>-240 د.ل</b></div>
+          <div><span>تحويل وارد</span><b class="gold">+500 د.ل</b></div>
+        </div>
+      </div>
+    </div>
+    <div class="app-text reveal">
+      <span style="color:var(--gold-600);font-weight:800">— التطبيق الرقمي</span>
+      <h2>مصرفك في جيبك، أينما كنت</h2>
+      <p>حمّل تطبيق المصرف التجاري وتمتع بتجربة مصرفية رقمية متكاملة، آمنة وسهلة الاستخدام، تتيح لك إدارة كل معاملاتك المالية من هاتفك.</p>
+      <ul class="app-features">
+        <li><svg viewBox="0 0 24 24"><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10S17.5 2 12 2zm-2 15-5-5 1.4-1.4L10 14.2l7.6-7.6L19 8l-9 9z"/></svg> فتح حساب فوري</li>
+        <li><svg viewBox="0 0 24 24"><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10S17.5 2 12 2zm-2 15-5-5 1.4-1.4L10 14.2l7.6-7.6L19 8l-9 9z"/></svg> تحويلات فورية</li>
+        <li><svg viewBox="0 0 24 24"><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10S17.5 2 12 2zm-2 15-5-5 1.4-1.4L10 14.2l7.6-7.6L19 8l-9 9z"/></svg> دفع الفواتير</li>
+        <li><svg viewBox="0 0 24 24"><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10S17.5 2 12 2zm-2 15-5-5 1.4-1.4L10 14.2l7.6-7.6L19 8l-9 9z"/></svg> إشعارات لحظية</li>
+        <li><svg viewBox="0 0 24 24"><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10S17.5 2 12 2zm-2 15-5-5 1.4-1.4L10 14.2l7.6-7.6L19 8l-9 9z"/></svg> بصمة الوجه والإصبع</li>
+        <li><svg viewBox="0 0 24 24"><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10S17.5 2 12 2zm-2 15-5-5 1.4-1.4L10 14.2l7.6-7.6L19 8l-9 9z"/></svg> كشف حساب إلكتروني</li>
+      </ul>
+      <a href="#" class="btn btn-navy">📱 حمّل التطبيق الآن</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== آراء العملاء ===== -->
+<section class="testimonials">
+  <div class="container">
+    <div class="section-title reveal">
+      <span style="color:var(--gold-400)">— آراء عملائنا</span>
+      <h2>ماذا يقول عملاؤنا عنا؟</h2>
+    </div>
+    <div class="testi-slider reveal">
+      <div class="testi-slide active">
+        <div class="quote-icon">"</div>
+        <div class="stars">★★★★★</div>
+        <p>تعاملت مع المصرف التجاري منذ أكثر من عشر سنوات، الخدمة ممتازة والموظفون في غاية الاحترافية. التطبيق الرقمي سهّل عليّ كل معاملاتي اليومية.</p>
+        <div class="testi-author"><b>محمد عبدالله</b><small>رجل أعمال - طرابلس</small></div>
+      </div>
+      <div class="testi-slide">
+        <div class="quote-icon">"</div>
+        <div class="stars">★★★★★</div>
+        <p>حصلت على تمويل لمشروعي الصغير بإجراءات سريعة وميسّرة. أنصح كل شاب لديه فكرة مشروع بالتوجه للمصرف التجاري، فهم داعمون حقيقيون للمشاريع الناشئة.</p>
+        <div class="testi-author"><b>سارة المصراتي</b><small>صاحبة مشروع - بنغازي</small></div>
+      </div>
+      <div class="testi-slide">
+        <div class="quote-icon">"</div>
+        <div class="stars">★★★★★</div>
+        <p>خدمة العملاء متاحة فعلاً على مدار الساعة، وحلّوا مشكلتي في دقائق. البطاقة الذهبية ممتازة للسفر، ودخول صالات المطارات ميزة رائعة.</p>
+        <div class="testi-author"><b>خليفة الزوي</b><small>مهندس - مصراتة</small></div>
+      </div>
+      <div class="testi-nav" id="testiNav">
+        <button class="active" onclick="goSlide(0)"></button>
+        <button onclick="goSlide(1)"></button>
+        <button onclick="goSlide(2)"></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== الأسئلة الشائعة ===== -->
+<section id="faq">
+  <div class="container">
+    <div class="section-title reveal">
+      <span>— الأسئلة الشائعة</span>
+      <h2>إجابات لأكثر استفساراتكم</h2>
+    </div>
+    <div class="faq-list reveal">
+      <div class="faq-item open">
+        <button class="faq-q" onclick="toggleFaq(this)">كيف أفتح حساباً في المصرف التجاري؟ <span class="icon">+</span></button>
+        <div class="faq-a" style="max-height:200px"><p>يمكنك فتح حساب بزيارة أقرب فرع مصطحباً إثبات هويتك وصورة شخصية، أو إلكترونياً عبر التطبيق خلال دقائق باستخدام منظومة التحقق الرقمي.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">ما هي شروط الحصول على التمويل؟ <span class="icon">+</span></button>
+        <div class="faq-a"><p>يشترط وجود حساب نشط، وإثبات دخل منتظم (مرتّب أو نشاط تجاري)، وألا يقل عمر المتقدم عن 21 عاماً. تختلف المستندات حسب نوع التمويل المطلوب.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">هل البطاقات مقبولة خارج ليبيا؟ <span class="icon">+</span></button>
+        <div class="faq-a"><p>نعم، بطاقاتنا الذهبية والكلاسيكية مقبولة في ملايين نقاط البيع والصرافات الآلية حول العالم، ويمكن استخدامها للشراء عبر الإنترنت بأمان.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">كيف أستعيد كلمة مرور التطبيق؟ <span class="icon">+</span></button>
+        <div class="faq-a"><p>من شاشة تسجيل الدخول اختر "نسيت كلمة المرور"، وستصلك رسالة تحقق على رقم هاتفك المسجل لإعادة تعيينها، أو تواصل مع مركز الاتصال 1577.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== دعوة ===== -->
+<div class="cta">
+  <div class="container cta-inner">
+    <div>
+      <h2>جاهز لبدء رحلتك المصرفية؟</h2>
+      <p>افتح حسابك اليوم واستمتع بجميع المزايا خلال دقائق</p>
+    </div>
+    <a href="#contact" class="btn btn-navy">افتح حسابك الآن ←</a>
+  </div>
+</div>
+
+<!-- ===== التواصل ===== -->
+<section id="contact">
+  <div class="container">
+    <div class="section-title reveal">
+      <span>— تواصل معنا</span>
+      <h2>نحن هنا لخدمتك دائماً</h2>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-info reveal">
+        <h3>معلومات التواصل</h3>
+        <p>فريقنا جاهز للرد على استفساراتك في أي وقت</p>
+        <div class="c-item">
+          <div class="ci"><svg viewBox="0 0 24 24"><path d="M12 2C8.1 2 5 5.1 5 9c0 5.2 7 13 7 13s7-7.8 7-13c0-3.9-3.1-7-7-7zm0 9.5c-1.4 0-2.5-1.1-2.5-2.5s1.1-2.5 2.5-2.5 2.5 1.1 2.5 2.5-1.1 2.5-2.5 2.5z"/></svg></div>
+          <div><b>المقر الرئيسي</b><span>طرابلس - شارع الجمهورية، برج المصرف التجاري</span></div>
+        </div>
+        <div class="c-item">
+          <div class="ci"><svg viewBox="0 0 24 24"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg></div>
+          <div><b>الهاتف</b><span>1577 (مجاني) | +218 21 000 0000</span></div>
+        </div>
+        <div class="c-item">
+          <div class="ci"><svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg></div>
+          <div><b>البريد الإلكتروني</b><span>info@tijaribank.com</span></div>
+        </div>
+        <div class="c-item">
+          <div class="ci"><svg viewBox="0 0 24 24"><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10S17.5 2 12 2zm4.2 14.2L11 13V7h1.5v5.2l4.5 2.7-.8 1.3z"/></svg></div>
+          <div><b>ساعات العمل</b><span>الأحد - الخميس: 8:30 صباحاً - 3:30 مساءً</span></div>
+        </div>
+      </div>
+      <div class="contact-form reveal">
+        <h3>أرسل استفسارك</h3>
+        <form onsubmit="return submitForm(event)">
+          <div class="form-row">
+            <input type="text" placeholder="الاسم الكامل *" required>
+            <input type="tel" placeholder="رقم الهاتف *" required>
+          </div>
+          <input type="email" placeholder="البريد الإلكتروني">
+          <select required>
+            <option value="" disabled selected>اختر نوع الخدمة</option>
+            <option>فتح حساب جديد</option>
+            <option>طلب تمويل</option>
+            <option>البطاقات المصرفية</option>
+            <option>مصرفية الشركات</option>
+            <option>استفسار آخر</option>
+          </select>
+          <textarea placeholder="اكتب رسالتك هنا... *" required></textarea>
+          <button type="submit" class="btn btn-gold" style="width:100%;justify-content:center">إرسال الطلب ✉</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== الفوتر ===== -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <div class="logo">
+          <div class="logo-icon"><svg viewBox="0 0 24 24"><path d="M12 1L3 6v2h18V6l-9-5zM4 10v8h3v-8H4zm6.5 0v8h3v-8h-3zM17 10v8h3v-8h-3zM2 20v3h20v-3H2z"/></svg></div>
+          <div class="logo-text"><h1>مصرف <b>تجاري</b></h1><small style="color:#7c92aa">AL TIJARI BANK</small></div>
+        </div>
+        <p>مؤسسة مصرفية عريقة تقدم حلولاً مالية متكاملة ومبتكرة منذ أكثر من خمسين عاماً، بثقة وأمان واحترافية.</p>
+        <div class="social">
+          <a href="#"><svg viewBox="0 0 24 24"><path d="M13 22v-8h2.5l.5-3H13V9c0-.9.3-1.5 1.6-1.5H16V4.9c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4V11H7.3v3H9.8v8H13z"/></svg></a>
+          <a href="#"><svg viewBox="0 0 24 24"><path d="M18.9 6.1c.7-.4 1.2-1.1 1.4-1.9-.7.4-1.4.7-2.2.8-.6-.7-1.5-1.1-2.5-1.1-1.9 0-3.4 1.5-3.4 3.4 0 .3 0 .5.1.8-2.8-.1-5.3-1.5-7-3.5-.3.5-.5 1.1-.5 1.7 0 1.2.6 2.2 1.5 2.8-.6 0-1.1-.2-1.5-.4v.1c0 1.7 1.2 3 2.7 3.3-.3.1-.6.1-.9.1-.2 0-.4 0-.6-.1.4 1.3 1.6 2.3 3.1 2.3-1.1.9-2.5 1.4-4.1 1.4H4c1.5 1 3.2 1.5 5.1 1.5 6.2 0 9.5-5.1 9.5-9.5v-.4c.6-.5 1.2-1.1 1.6-1.8z"/></svg></a>
+          <a href="#"><svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.9.1 1.2.1 1.8.2 2.2.4.6.2 1 .5 1.4.9.4.4.7.8.9 1.4.2.4.4 1 .4 2.2.1 1.3.1 1.6.1 4.9s0 3.6-.1 4.9c-.1 1.2-.2 1.8-.4 2.2-.2.6-.5 1-.9 1.4-.4.4-.8.7-1.4.9-.4.2-1 .4-2.2.4-1.3.1-1.6.1-4.9.1s-3.6 0-4.9-.1c-1.2-.1-1.8-.2-2.2-.4-.6-.2-1-.5-1.4-.9-.4-.4-.7-.8-.9-1.4-.2-.4-.4-1-.4-2.2-.1-1.3-.1-1.6-.1-4.9s0-3.6.1-4.9c.1-1.2.2-1.8.4-2.2.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.4-.2 1-.4 2.2-.4 1.3-.1 1.6-.1 4.9-.1M12 4.4c-3.2 0-3.6 0-4.8.1-1.1.1-1.5.2-1.8.3-.4.2-.7.3-1 .6-.3.3-.5.6-.6 1-.1.3-.3.8-.3 1.8-.1 1.2-.1 1.6-.1 4.8s0 3.6.1 4.8c.1 1.1.2 1.5.3 1.8.2.4.3.7.6 1 .3.3.6.5 1 .6.3.1.8.3 1.8.3 1.2.1 1.6.1 4.8.1s3.6 0 4.8-.1c1.1-.1 1.5-.2 1.8-.3.4-.2.7-.3 1-.6.3-.3.5-.6.6-1 .1-.3.3-.8.3-1.8.1-1.2.1-1.6.1-4.8s0-3.6-.1-4.8c-.1-1.1-.2-1.5-.3-1.8-.2-.4-.3-.7-.6-1-.3-.3-.6-.5-1-.6-.3-.1-.8-.3-1.8-.3-1.2-.1-1.6-.1-4.8-.1zm0 3.7a3.9 3.9 0 1 1 0 7.8 3.9 3.9 0 0 1 0-7.8zm0 6.4a2.5 2.5 0 1 0 0-5.1 2.5 2.5 0 0 0 0 5.1zm4.9-6.6a.9.9 0 1 1-1.8 0 .9.9 0 0 1 1.8 0z"/></svg></a>
+        </div>
+      </div>
+      <div>
+        <h4>روابط سريعة</h4>
+        <ul>
+          <li><a href="#home">الرئيسية</a></li>
+          <li><a href="#about">عن المصرف</a></li>
+          <li><a href="#services">خدماتنا</a></li>
+          <li><a href="#cards">البطاقات</a></li>
+          <li><a href="#rates">أسعار الصرف</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>خدماتنا</h4>
+        <ul>
+          <li><a href="#services">الحسابات المصرفية</a></li>
+          <li><a href="#calculator">التمويل الإسلامي</a></li>
+          <li><a href="#services">التحويلات الدولية</a></li>
+          <li><a href="#app">المصرف الرقمي</a></li>
+          <li><a href="#services">مصرفية الشركات</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>تواصل معنا</h4>
+        <ul class="footer-contact">
+          <li><svg viewBox="0 0 24 24"><path d="M12 2C8.1 2 5 5.1 5 9c0 5.2 7 13 7 13s7-7.8 7-13c0-3.9-3.1-7-7-7z"/></svg> طرابلس - شارع الجمهورية</li>
+          <li><svg viewBox="0 0 24 24"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg> 1577 (مجاني)</li>
+          <li><svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg> info@tijaribank.com</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 <b>المصرف التجاري</b> - جميع الحقوق محفوظة</span>
+      <span>مرخّص وخاضع لرقابة مصرف ليبيا المركزي</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ===== نافذة تسجيل الدخول ===== -->
+<div class="modal-overlay" id="loginModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div class="logo-icon"><svg viewBox="0 0 24 24"><path d="M12 1L3 6v2h18V6l-9-5zM4 10v8h3v-8H4zm6.5 0v8h3v-8h-3zM17 10v8h3v-8h-3zM2 20v3h20v-3H2z"/></svg></div>
+    <h3>تسجيل الدخول</h3>
+    <p>ادخل إلى حسابك في المصرف التجاري</p>
+    <form onsubmit="return doLogin(event)">
+      <input type="text" placeholder="رقم المستخدم أو الهاتف" required>
+      <input type="password" placeholder="كلمة المرور" required>
+      <button type="submit" class="btn btn-gold">دخول 🔐</button>
+    </form>
+    <div class="modal-links">
+      <a href="#">نسيت كلمة المرور؟</a>
+      <a href="#contact" onclick="closeModal()">فتح حساب جديد</a>
+    </div>
+    <div class="secure-note"><svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.5 3.8 10.7 9 12 5.2-1.3 9-6.5 9-12V5l-9-4z"/></svg> اتصال آمن ومشفر بالكامل SSL</div>
+  </div>
+</div>
+
+<button id="toTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<script>
+/* ===== القائمة المتجاوبة ===== */
+function toggleMenu(){document.getElementById('navLinks').classList.toggle('open')}
+document.querySelectorAll('.nav-links a').forEach(a=>a.addEventListener('click',()=>document.getElementById('navLinks').classList.remove('open')));
+
+/* ===== تأثير التمرير على الهيدر وزر الصعود ===== */
+window.addEventListener('scroll',()=>{
+  document.getElementById('header').classList.toggle('scrolled',scrollY>50);
+  document.getElementById('toTop').style.display = scrollY>500?'block':'none';
+});
+
+/* ===== تفعيل الرابط أثناء التمرير ===== */
+const sections=document.querySelectorAll('section[id]');
+window.addEventListener('scroll',()=>{
+  let cur='';
+  sections.forEach(s=>{if(scrollY>=s.offsetTop-150)cur=s.id});
+  document.querySelectorAll('.nav-links a').forEach(a=>{
+    a.classList.toggle('active',a.getAttribute('href')==='#'+cur);
+  });
+});
+
+/* ===== ظهور العناصر عند التمرير ===== */
+const observer=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target)}});
+},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+
+/* ===== عدادات الإحصائيات ===== */
+const statObserver=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      const el=e.target,target=+el.dataset.target;let count=0;
+      const step=Math.ceil(target/60);
+      const timer=setInterval(()=>{
+        count+=step;
+        if(count>=target){count=target;clearInterval(timer)}
+        el.textContent=count;
+      },25);
+      statObserver.unobserve(el);
+    }
+  });
+},{threshold:.5});
+document.querySelectorAll('.counter').forEach(el=>statObserver.observe(el));
+
+/* ===== حاسبة التمويل ===== */
+const amount=document.getElementById('amount'),years=document.getElementById('years'),rate=document.getElementById('rate');
+function fmt(n){return Math.round(n).toLocaleString('en-US')}
+function calcLoan(){
+  const P=+amount.value,y=+years.value,annual=+rate.value;
+  const r=annual/100/12,n=y*12;
+  const monthly=r===0?P/n:P*r*Math.pow(1+r,n)/(Math.pow(1+r,n)-1);
+  const total=monthly*n;
+  document.getElementById('amountOut').textContent=fmt(P)+' د.ل';
+  document.getElementById('yearsOut').textContent=y+(y===1?' سنة':' سنوات');
+  document.getElementById('rateOut').textContent=annual+'%';
+  document.getElementById('monthlyPayment').innerHTML=fmt(monthly)+' <span>د.ل</span>';
+  document.getElementById('totalPayment').textContent=fmt(total)+' د.ل';
+  document.getElementById('totalProfit').textContent=fmt(total-P)+' د.ل';
+  document.getElementById('totalMonths').textContent=n+' شهراً';
+}
+[amount,years,rate].forEach(i=>i.addEventListener('input',calcLoan));
+calcLoan();
+
+/* ===== سلايدر آراء العملاء ===== */
+let curSlide=0;
+const slides=document.querySelectorAll('.testi-slide'),dots=document.querySelectorAll('#testiNav button');
+function goSlide(i){
+  slides[curSlide].classList.remove('active');dots[curSlide].classList.remove('active');
+  curSlide=i;
+  slides[curSlide].classList.add('active');dots[curSlide].classList.add('active');
+}
+setInterval(()=>goSlide((curSlide+1)%slides.length),6000);
+
+/* ===== الأسئلة الشائعة ===== */
+function toggleFaq(btn){
+  const item=btn.parentElement,ans=item.querySelector('.faq-a');
+  const wasOpen=item.classList.contains('open');
+  document.querySelectorAll('.faq-item').forEach(f=>{f.classList.remove('open');f.querySelector('.faq-a').style.maxHeight=null});
+  if(!wasOpen){item.classList.add('open');ans.style.maxHeight=ans.scrollHeight+'px'}
+}
+
+/* ===== نافذة تسجيل الدخول ===== */
+function openModal(){document.getElementById('loginModal').classList.add('show');document.body.style.overflow='hidden'}
+function closeModal(){document.getElementById('loginModal').classList.remove('show');document.body.style.overflow=''}
+document.getElementById('loginModal').addEventListener('click',e=>{if(e.target.id==='loginModal')closeModal()});
+function doLogin(e){e.preventDefault();alert('✅ تم تسجيل الدخول بنجاح (نسخة تجريبية)');closeModal();return false}
+
+/* ===== نموذج التواصل ===== */
+function submitForm(e){e.preventDefault();alert('✅ شكراً لتواصلك معنا! سيصلك رد خلال 24 ساعة');e.target.reset();return false}
+</script>
+</body>
+</html>
